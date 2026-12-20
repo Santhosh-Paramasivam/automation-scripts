@@ -1,0 +1,26 @@
+#!/bin/bash
+
+BACKUP_URL=~/backup-flash
+DEVICE=/dev/sda1 
+DATE=$(date "+%Y-%m-%d_%H-%M-%S")
+TEMP="/tmp/backup-$DATE"
+ARCHIVE="${TEMP}.7z"
+HOME=/home/strawberry
+
+mkdir $BACKUP_URL
+sudo mount $DEVICE $BACKUP_URL
+
+declare -a arr=("$HOME/scripts" "$HOME/syncthing" "$HOME/wallpapers" "$HOME/.config")
+
+mkdir $TEMP
+
+for i in "${arr[@]}"
+do
+    cp -r $i $TEMP
+done
+
+7z a $ARCHIVE $TEMP
+sudo cp $ARCHIVE $BACKUP_URL
+
+sudo umount $DEVICE
+rm -rf $BACKUP_URL

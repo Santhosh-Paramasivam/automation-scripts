@@ -1,0 +1,6 @@
+#!/bin/bash
+MUSIC_DIRECTORY=/home/strawberry/syncthing/arch/music
+cd $MUSIC_DIRECTORY || exit
+SELECTED=$(python ~/python/get_request.py "$1" | fzf)
+VIDEOID=$(python ~/python/get_url.py "$SELECTED")
+yt-dlp --extract-audio --audio-format mp3 --audio-quality 0 "$VIDEOID"
