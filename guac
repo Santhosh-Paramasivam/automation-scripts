@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/zoey/guac-setup/guacamole-docker-compose
+docker compose up -d --force-recreate
